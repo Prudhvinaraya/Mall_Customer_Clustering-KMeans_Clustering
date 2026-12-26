@@ -1,0 +1,329 @@
+{
+  "name": "Day 01 - Form Trigger: Workshop Inquiry to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1) Form Trigger",
+        "height": 512,
+        "width": 1104,
+        "color": 7
+      },
+      "id": "d1a00001-0001-4000-8000-000000000001",
+      "name": "Title band",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 21 Important Nodes in n8n",
+        "height": 80,
+        "width": 384,
+        "color": 2
+      },
+      "id": "d1a00001-0001-4000-8000-000000000007",
+      "name": "Series banner",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Submit this form to see the single item that arrives in n8n.",
+        "height": 112,
+        "width": 288,
+        "color": 5
+      },
+      "id": "d1a00001-0001-4000-8000-000000000002",
+      "name": "Demo note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        48,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Captures a workshop inquiry and appends one row to Google Sheets.",
+        "height": 112,
+        "width": 608,
+        "color": 4
+      },
+      "id": "d1a00001-0001-4000-8000-000000000003",
+      "name": "Workflow note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        448,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "formTitle": "Workshop Inquiry Form",
+        "formDescription": "Have a question about our upcoming workshop? Share your details below.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldName": "name",
+              "fieldType": "text",
+              "placeholder": "e.g. Aarav Sharma",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "fieldType": "email",
+              "placeholder": "e.g. aarav.sharma@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Topic",
+              "fieldName": "topic",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "n8n Basics"
+                  },
+                  {
+                    "option": "Google Sheets Automation"
+                  },
+                  {
+                    "option": "Email Workflows"
+                  },
+                  {
+                    "option": "Custom Integration"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "buttonLabel": "Send inquiry",
+          "path": "day-01-demo-form",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Thanks! Your demo inquiry has been received."
+            }
+          },
+          "useWorkflowTimezone": true
+        }
+      },
+      "id": "d1a00001-0001-4000-8000-000000000004",
+      "name": "Demo inquiry form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        144,
+        160
+      ],
+      "webhookId": "d1b00001-0001-4000-8000-000000000004"
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "formTitle": "Workshop Inquiry Form",
+        "formDescription": "Have a question about our upcoming workshop? Share your details below.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldName": "name",
+              "fieldType": "text",
+              "placeholder": "e.g. Priya Nair",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "fieldType": "email",
+              "placeholder": "e.g. priya.nair@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Topic",
+              "fieldName": "topic",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "n8n Basics"
+                  },
+                  {
+                    "option": "Google Sheets Automation"
+                  },
+                  {
+                    "option": "Email Workflows"
+                  },
+                  {
+                    "option": "Custom Integration"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "buttonLabel": "Send inquiry",
+          "path": "day-01-inquiry-form",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Thanks! We have logged your inquiry and will reply soon."
+            }
+          },
+          "useWorkflowTimezone": true
+        }
+      },
+      "id": "d1a00001-0001-4000-8000-000000000005",
+      "name": "Capture inquiry form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        544,
+        160
+      ],
+      "webhookId": "d1b00001-0001-4000-8000-000000000005"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Inquiries",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Capture inquiry form').item.json.name }}",
+            "Email": "={{ $('Capture inquiry form').item.json.email }}",
+            "Topic": "={{ $('Capture inquiry form').item.json.topic }}",
+            "Submitted At": "={{ $('Capture inquiry form').item.json.submittedAt }}"
+          },
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "id": "d1a00001-0001-4000-8000-000000000006",
+      "name": "Save inquiry to sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "pinData": {
+    "Demo inquiry form": [
+      {
+        "json": {
+          "name": "Aarav Sharma",
+          "email": "aarav.sharma@example.com",
+          "topic": "Google Sheets Automation",
+          "submittedAt": "2026-12-26T11:15:00.000+05:30",
+          "formMode": "test"
+        }
+      }
+    ],
+    "Capture inquiry form": [
+      {
+        "json": {
+          "name": "Priya Nair",
+          "email": "priya.nair@example.com",
+          "topic": "Email Workflows",
+          "submittedAt": "2026-12-26T11:20:00.000+05:30",
+          "formMode": "test"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Capture inquiry form": {
+      "main": [
+        [
+          {
+            "node": "Save inquiry to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
